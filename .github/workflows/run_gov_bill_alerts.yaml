@@ -1,11 +1,11 @@
 name: Government Bills Alert
 run-name: ${{ github.actor }} is sending alerts for new Government Bills introduced
 
-on: 
-  schedule:
-    - cron: "0 15 * * 1,4"
+# on: 
+#   schedule:
+#     - cron: "0 15 * * 1,4"
 
-# on: [push]
+on: [push]
 
 jobs:
   Get-newly-introduced-Government-Bills:
@@ -33,8 +33,8 @@ jobs:
 
       - name: Commit and push new_gov_bills.csv to repo
         run: |
-          git config --global user.name "leahyc-parliament"
-          git config --global user.email "leahyc@parliament.uk"
+          git config --global user.name "morriseb"
+          git config --global user.email "morriseb@parliament.uk"
           git add .
           git commit -m "Add gov_bill_alerts.R output csv" || echo "No changes to commit"
           git push

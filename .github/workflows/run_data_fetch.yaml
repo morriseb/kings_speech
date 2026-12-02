@@ -1,12 +1,12 @@
 name: King's Speech Data Fetch
 run-name: ${{ github.actor }} is fetching King's Speech bills data
 
-on: 
-  schedule:
-    - cron: "30 10 * * *"
+# on: 
+#   schedule:
+#     - cron: "30 10 * * *"
 
 
-# on: [push]
+on: [push]
 
 jobs:
   Fetch-Kings-Speech-data:
@@ -34,8 +34,8 @@ jobs:
 
       - name: Commit and push news.csv and main_table.csv to repo
         run: |
-          git config --global user.name "leahyc-parliament"
-          git config --global user.email "leahyc@parliament.uk"
+          git config --global user.name "morriseb"
+          git config --global user.email "morriseb@parliament.uk"
           git add .
           git commit -m "Add kings_speech_data_fetch.R output csvs" || echo "No changes to commit"
           git push
