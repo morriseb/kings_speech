@@ -92,6 +92,9 @@ The workflow:
 ---
 
 ## Maintenance
+### Responding to email alerts
+
+When an email alert comes through giving information on a new bill that has been introduced it gives both the bill title and the bill ID. For this information to flow through to the Shiny App, the bill ID must be manually added to the kings_bills dataframe in kings_speech_data_fetch.R. The bill ID can be found either in the email alert or the connected Power BI and then should be copied over to the above script. This process is manual as bill titles can subtly change and so checks are required.
 
 ### Updating the Shiny App
 
