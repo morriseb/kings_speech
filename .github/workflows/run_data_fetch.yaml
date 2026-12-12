@@ -5,7 +5,6 @@ on:
   schedule:
     - cron: "30 10 * * *"
 
-
 # on: [push]
 
 jobs:
@@ -27,6 +26,13 @@ jobs:
         uses: r-lib/actions/setup-r@v2
         with:
           r-version: '4.5.2'
+          use-public-rspm: true   
+
+      - name: Install R packages 
+        uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            any::tidyverse
 
       - name: Run kings_speech_data_fetch.R script
         run: | 
